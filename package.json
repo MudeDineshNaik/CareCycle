@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "description": "CareCycle - Personal treatment and daily care reminder application",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "server": "node server/index.js",
