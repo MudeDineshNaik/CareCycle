@@ -1,0 +1,140 @@
+.reminder-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.permission-banner {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.permission-banner-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.permission-banner-text strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--color-text);
+}
+
+.permission-banner-text p {
+  margin: 2px 0 0;
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+}
+
+.permission-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.permission-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inapp-reminder-toast {
+  background-color: #eef9f2;
+  border: 1px solid #b5dec4;
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.toast-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast-title {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--color-text);
+}
+
+.toast-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.reminder-btn-primary,
+.reminder-btn-secondary,
+.reminder-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+.reminder-btn-primary {
+  border: none;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.reminder-btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.reminder-btn-secondary {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.reminder-btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.reminder-btn-ghost:hover {
+  background-color: var(--color-surface-soft);
+  color: var(--color-text);
+}
+
+@media (min-width: 720px) {
+  .permission-banner,
+  .inapp-reminder-toast {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+

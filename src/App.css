@@ -1,0 +1,20 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile-first padding includes space for the fixed bottom navigation bar */
+.app-main {
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--nav-mobile-height) + 24px);
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    padding: 28px 24px 40px;
+  }
+}

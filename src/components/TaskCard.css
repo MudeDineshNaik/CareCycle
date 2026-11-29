@@ -1,0 +1,206 @@
+.task-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-card.status-completed {
+  border-left-color: var(--color-success);
+  background-color: #fbfefc;
+}
+
+.task-card.status-pending {
+  border-left-color: var(--color-primary);
+}
+
+.task-card.status-upcoming {
+  border-left-color: var(--color-status-upcoming-text);
+}
+
+.task-card.status-missed {
+  border-left-color: var(--color-danger);
+}
+
+.task-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.task-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.task-category-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-soft);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.task-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.task-status-badge.status-completed {
+  background-color: var(--color-status-completed-bg);
+  color: var(--color-status-completed-text);
+}
+
+.task-status-badge.status-pending {
+  background-color: var(--color-status-pending-bg);
+  color: var(--color-status-pending-text);
+}
+
+.task-status-badge.status-upcoming {
+  background-color: var(--color-status-upcoming-bg);
+  color: var(--color-status-upcoming-text);
+}
+
+.task-status-badge.status-missed {
+  background-color: var(--color-status-missed-bg);
+  color: var(--color-status-missed-text);
+}
+
+.task-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.task-check-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.task-check-btn:hover {
+  background-color: var(--color-surface-soft);
+  color: var(--color-primary);
+}
+
+.task-check-btn.is-checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.task-time-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.task-instructions {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.task-completed-at {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-status-completed-text);
+}
+
+.task-snooze-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-warning);
+  background-color: #fff8ec;
+  border: 1px solid #f4d299;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.snooze-clear-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #8f530b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 0 4px;
+}
+
+.task-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  background-color: var(--color-surface-soft);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.task-reason svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+}
+
+.task-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+}
+
+.task-action-btn:hover {
+  background-color: var(--color-surface-soft);
+  color: var(--color-text);
+}
+

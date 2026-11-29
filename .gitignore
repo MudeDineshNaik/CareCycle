@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local database files
+server/data/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+
+# OS and editor temporary files
+.DS_Store
+*.log
+
