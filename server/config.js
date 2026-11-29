@@ -39,13 +39,15 @@ export function loadServerConfig() {
     );
   }
 
+  const defaultDbPath = process.env.VERCEL
+    ? '/tmp/carecycle.db'
+    : path.resolve(process.cwd(), 'server/data/carecycle.db');
+
   return {
     port: Number(process.env.PORT) || 3001,
     isProd,
     authSecret,
-    databasePath:
-      process.env.DATABASE_PATH ||
-      path.resolve(process.cwd(), 'server/data/carecycle.db'),
+    databasePath: process.env.DATABASE_PATH || defaultDbPath,
     corsOrigin: process.env.CORS_ORIGIN || '*',
     vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '',
     vapidPrivateKey: process.env.VAPID_PRIVATE_KEY || '',

@@ -16,3 +16,4 @@ ENV DATABASE_PATH=/app/server/data/carecycle.db
 EXPOSE 3001
 
 CMD ["node", "server/index.js"]
+

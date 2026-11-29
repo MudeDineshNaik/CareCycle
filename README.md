@@ -113,19 +113,23 @@ Then open **http://localhost:3001/**.
 
 ---
 
-## Deploying to Production
+## Deploying to Production (100% Free)
 
-### Option A: Render (Recommended — 1-Click Blueprint via `render.yaml`)
-1. Push your repository to GitHub (already at `https://github.com/MudeDineshNaik/CareCycle.git`).
-2. Sign in to [Render](https://render.com) → **New +** → **Blueprint**.
-3. Connect your `CareCycle` GitHub repository. Render automatically reads `render.yaml`:
-   - Installs dependencies and runs `npm run build`
-   - Starts `npm start` on Node 22
-   - Generates a private `AUTH_SECRET`
-   - Mounts a persistent disk at `/var/data` for `/var/data/carecycle.db` so user accounts and data survive redeploys
-   - Checks `/api/health`
-4. *(Optional)* Add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` in Render's **Environment** tab to enable closed-browser push notifications.
-5. Once Render finishes deploying, open the public `https://<your-app>.onrender.com` URL on your phone or desktop.
+### Option A: Vercel (Recommended — Free Hobby Plan, No Credit Card)
+1. Sign in to [Vercel](https://vercel.com) using your GitHub account.
+2. Click **Add New... → Project** and import **`MudeDineshNaik/CareCycle`**.
+3. Vercel automatically detects `vercel.json` (`npm run build` → `dist/`, `/api/*` → `api/index.js`).
+   - Open **Settings → General → Node.js Version** and select **22.x** (required for `node:sqlite`).
+   - Open **Environment Variables** and add:
+     - `AUTH_SECRET`: any long random secret string (at least 32 characters).
+   - *(Optional)* Add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` if testing Web Push.
+4. Click **Deploy**. In ~1 minute, Vercel gives you a live `https://<your-app>.vercel.app` public URL!
+
+> **Note about Vercel Free Tier Storage:** CareCycle stores your daily routine, timers, completions, history, and settings reliably in your browser (`localStorage`) plus downloadable `.json` backups (`Settings → Export Backup`). Because Vercel's serverless `/api/*` functions use temporary `/tmp` storage and sleep when idle, SQLite data inside `/tmp/carecycle.db` is temporary across serverless restarts and closed-browser 1-minute push loops require an always-on server or external database.
+
+### Option B: Render (Free Plan via `render.yaml`)
+1. Sign in to [Render](https://render.com) → **New + → Blueprint** and connect `MudeDineshNaik/CareCycle`.
+2. `render.yaml` uses `plan: free` (no paid disk). For permanent multi-device cloud SQLite storage across restarts, attach a persistent disk or run via Docker on a VPS.
 
 ### Option B: Docker (Railway, Fly.io, or VPS)
 Build and run the included `Dockerfile`:
@@ -144,3 +148,4 @@ docker run -p 3001:3001 \
 - Open your deployed `https://...` URL on desktop or mobile (HTTPS is automatically provided by Render/Railway and is required by browsers for Service Worker Web Push notifications).
 - Use CareCycle immediately in **offline browser mode**, or open **Settings → Account, Cloud Sync & Backup** to create an account and sync your routine and history across your phone and computer.
 - On mobile (iOS Safari / Android Chrome), use **Add to Home Screen** to launch CareCycle like a native mobile app.
+

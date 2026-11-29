@@ -293,14 +293,16 @@ export function createServerApp({ db, config, pushService }) {
     return res.json({ ok: delivered > 0, delivered });
   });
 
-  // Serve built frontend in production
-  const distDir = path.resolve(process.cwd(), 'dist');
-  const distIndex = path.join(distDir, 'index.html');
-  if (fs.existsSync(distIndex)) {
-    app.use(express.static(distDir));
-    app.get(/^(?!\/api).*/, (_req, res) => {
-      res.sendFile(distIndex);
-    });
+  // Serve built frontend in standalone production Node server (Vercel serves dist/ via CDN)
+  if (!process.env.VERCEL) {
+    const distDir = path.resolve(process.cwd(), 'dist');
+    const distIndex = path.join(distDir, 'index.html');
+    if (fs.existsSync(distIndex)) {
+      app.use(express.static(distDir));
+      app.get(/^(?!\/api).*/, (_req, res) => {
+        res.sendFile(distIndex);
+      });
+    }
   }
 
   return app;

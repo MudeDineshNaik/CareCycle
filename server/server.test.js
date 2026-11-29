@@ -2,6 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createDatabase } from './db.js';
 import { createServerApp } from './app.js';
+import { loadServerConfig } from './config.js';
 import { runDuePushCheck } from './pushScheduler.js';
 import { INITIAL_TASKS } from '../src/data/initialRoutine.js';
 
@@ -236,6 +237,26 @@ describe('CareCycle Stage 10 Backend, Database Isolation, Recovery & Push', () =
       new Date(Date.UTC(2026, 10, 29, 15, 3, 0))
     );
     expect(secondCheck.sentCount).toBe(0);
+  });
+
+  it('uses /tmp/carecycle.db automatically when running in Vercel serverless environment', () => {
+    const prevVercel = process.env.VERCEL;
+    const prevDb = process.env.DATABASE_PATH;
+    const prevSecret = process.env.AUTH_SECRET;
+    try {
+      process.env.VERCEL = '1';
+      delete process.env.DATABASE_PATH;
+      process.env.AUTH_SECRET = 'vercel-test-secret';
+      const cfg = loadServerConfig();
+      expect(cfg.databasePath).toBe('/tmp/carecycle.db');
+    } finally {
+      if (prevVercel === undefined) delete process.env.VERCEL;
+      else process.env.VERCEL = prevVercel;
+      if (prevDb === undefined) delete process.env.DATABASE_PATH;
+      else process.env.DATABASE_PATH = prevDb;
+      if (prevSecret === undefined) delete process.env.AUTH_SECRET;
+      else process.env.AUTH_SECRET = prevSecret;
+    }
   });
 });
 

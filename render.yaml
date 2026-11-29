@@ -1,9 +1,9 @@
-# Render Blueprint for CareCycle (Full-Stack React + Express + SQLite)
+# Render Blueprint for CareCycle (Free Plan — no paid disk required)
 services:
   - type: web
     name: carecycle
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
@@ -15,7 +15,7 @@ services:
       - key: AUTH_SECRET
         generateValue: true
       - key: DATABASE_PATH
-        value: /var/data/carecycle.db
+        value: /tmp/carecycle.db
       - key: CORS_ORIGIN
         value: "*"
       - key: VAPID_PUBLIC_KEY
@@ -24,7 +24,3 @@ services:
         sync: false
       - key: VAPID_SUBJECT
         value: mailto:carecycle@example.com
-    disk:
-      name: carecycle-sqlite-data
-      mountPath: /var/data
-      sizeGB: 1
